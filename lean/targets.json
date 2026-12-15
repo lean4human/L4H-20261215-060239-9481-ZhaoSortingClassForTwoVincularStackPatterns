@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-060239-9481-ZhaoSortingClassForTwoVincularStackPatterns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "859afe0527d98d79cc1730ea7e5470da5d769f33be2a50706a55975b7dfa37b7",
+      "source": {
+        "revision": "eb6a059fd90791558e613a414ec99bd9c32d49d3",
+        "path": "README.md",
+        "sha256": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4",
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, first data row and the conjecture sentence below the table, printed and PDF page 21.",
+        "prior_credit": "William Zhao posed the conjecture and reported the computational enumeration. Table 4 identifies OEIS A000325 as the comparison sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$ be the right-greedy stack-sorting map whose stack simultaneously avoids the vincular patterns $1\\underline{23}$ and $1\\underline{32}$. Define $\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})$ to be the set of permutations in $\\mathfrak{S}_n$ that this map sends to permutations avoiding the classical pattern $231$. Equivalently, these inputs are sorted to the identity by $s \\circ \\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$, where $s$ is West’s stack-sorting map.\n\nZhao conjectures that for every positive integer $n$,\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})\\bigr| = 2^n-n.\n$$\nTable 4 identifies this count with OEIS A000325.",
+          "title": "Counting the sorting class of the stack avoiding 1-23 and 1-32 (Zhao’s Table 4 conjecture)",
+          "value": "A formal resolution would settle the proposed closed form for the sorting class of a stack subject to these two simultaneous vincular restrictions."
+        },
+        "zh": {
+          "statement": "令 $\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$ 为右贪心栈排序映射，其栈同时规避相邻约束模式 $1\\underline{23}$ 和 $1\\underline{32}$。定义 $\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})$ 为 $\\mathfrak{S}_n$ 中经此映射后输出规避经典模式 $231$ 的排列所成的集合。等价地，复合映射 $s \\circ \\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$ 将这些输入排为恒等排列，其中 $s$ 为 West 的栈排序映射。\n\nZhao 猜想，对每个正整数 $n$，都有\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})\\bigr| = 2^n-n.\n$$\n表 4 将这个计数对应到 OEIS A000325。",
+          "title": "同时规避 1-23 和 1-32 的栈排序类计数（Zhao 表 4 猜想）",
+          "value": "形式化解答将确定栈同时受到这两项相邻约束时，其排序类是否具有猜想给出的闭式计数。"
+        }
+      }
+    }
+  }
 }
