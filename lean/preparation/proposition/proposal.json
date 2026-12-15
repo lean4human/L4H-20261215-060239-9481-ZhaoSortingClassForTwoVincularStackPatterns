@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$ be the right-greedy stack-sorting map whose stack simultaneously avoids the vincular patterns $1\\underline{23}$ and $1\\underline{32}$.",
+      "id": "stack-pattern-pair",
+      "lean_fragment": "/-- The last two entries of either forbidden pattern form an adjacent pair\nstrictly larger than its first entry. Stack lists are read from top to bottom. -/\ndef zhaoTable4HasAdjacentLargerPair (x : Nat) : List Nat → Bool\n  | [] => false\n  | a :: tail =>\n      match tail with\n      | [] => false\n      | b :: _ =>\n          decide (x < a ∧ x < b) || zhaoTable4HasAdjacentLargerPair x tail",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the stack from top to bottom and the input from left to right. In each forbidden stack pattern, the second and third positions of an occurrence must be adjacent. The first position may be separated from the second. If pushing the next input onto the stack would create an occurrence of either pattern, pop the top entry to the output and retry the same input. Otherwise push the next input. Once the input is exhausted, pop the remaining stack entries to the output.",
+      "id": "right-greedy-stack",
+      "lean_fragment": "/-- Return the entries popped before pushing `x`, followed by the resulting stack.\nThe current stack avoids both patterns, so a forbidden occurrence after a\ntentative push must use `x` as its first entry. Distinctness of the adjacent\nentries gives one of the two relative orders 123 and 132. -/\ndef zhaoTable4Push (x : Nat) : List Nat → List Nat × List Nat\n  | [] => ([], [x])\n  | a :: tail =>\n      if zhaoTable4HasAdjacentLargerPair x (a :: tail) then\n        let (popped, stack) := zhaoTable4Push x tail\n        (a :: popped, stack)\n      else\n        ([], x :: a :: tail)\n\n/-- Process the input in order and drain the stack once the input is exhausted. -/\ndef zhaoTable4StackSort : List Nat → List Nat → List Nat\n  | [], stack => stack\n  | x :: input, stack =>\n      let (popped, stackAfterPush) := zhaoTable4Push x stack\n      popped ++ zhaoTable4StackSort input stackAfterPush",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classical $231$ in the output has no adjacency requirement.",
+      "id": "classical-output-avoidance",
+      "lean_fragment": "/-- Search the suffix for the second and third entries of a classical 231\noccurrence whose first entry is `a`. -/\ndef zhaoTable4Has231After (a : Nat) : List Nat → Bool\n  | [] => false\n  | b :: tail =>\n      (decide (a < b) && tail.any (fun c => decide (c < a))) ||\n        zhaoTable4Has231After a tail\n\ndef zhaoTable4Has231 : List Nat → Bool\n  | [] => false\n  | a :: tail => zhaoTable4Has231After a tail || zhaoTable4Has231 tail",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})$ to be the set of permutations in $\\mathfrak{S}_n$ that this map sends to permutations avoiding the classical pattern $231$. Equivalently, these inputs are sorted to the identity by $s \\circ \\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$, where $s$ is West’s stack-sorting map.",
+      "id": "sorting-class-domain",
+      "lean_fragment": "    (Finset.univ.filter (fun τ : Equiv.Perm (Fin n) =>\n      zhaoTable4Has231 (zhaoTable4StackSort (List.ofFn fun i => (τ i).val) []) =\n        false)).card = 2 ^ n - n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zhao conjectures that for every positive integer $n$,",
+      "id": "positive-length",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})\\bigr| = 2^n-n.\n$$\nTable 4 identifies this count with OEIS A000325.",
+      "id": "enumeration",
+      "lean_fragment": "    (Finset.univ.filter (fun τ : Equiv.Perm (Fin n) =>\n      zhaoTable4Has231 (zhaoTable4StackSort (List.ofFn fun i => (τ i).val) []) =\n        false)).card = 2 ^ n - n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb6a059fd90791558e613a414ec99bd9c32d49d3",
+  "reading": {
+    "en": {
+      "contribution": "Formalizes Zhao’s first Table 4 conjecture as a cardinality equality using the deterministic stack algorithm and the classical output-avoidance criterion.",
+      "credit": "William Zhao proposed the formula and reported the computational enumeration in arXiv:2410.17057v1, Section 5, Table 4, first data row, p. 21. The row cites OEIS A000325 as its comparison sequence. Lemma 3.1 credits Knuth for the 231 criterion for West’s map.",
+      "motivation": "Determine the exact size at each positive length of the sorting class obtained by imposing these two adjacency restrictions on the first stack.",
+      "statement": "Let $\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$ be the right-greedy stack-sorting map whose stack simultaneously avoids the vincular patterns $1\\underline{23}$ and $1\\underline{32}$. Define $\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})$ to be the set of permutations in $\\mathfrak{S}_n$ that this map sends to permutations avoiding the classical pattern $231$. Equivalently, these inputs are sorted to the identity by $s \\circ \\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$, where $s$ is West’s stack-sorting map.\n\nZhao conjectures that for every positive integer $n$,\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})\\bigr| = 2^n-n.\n$$\nTable 4 identifies this count with OEIS A000325.",
+      "title": "Counting the sorting class of the stack avoiding 1-23 and 1-32 (Zhao’s Table 4 conjecture)"
+    },
+    "zh": {
+      "contribution": "以确定性的右贪心栈算法和输出的经典模式规避条件，将 Zhao 表 4 首行的猜想形式化为基数等式。",
+      "credit": "William Zhao 在 arXiv:2410.17057v1 第 5 节第 21 页表 4 首个数据行报告计算结果并提出猜想。该行引用 OEIS A000325 作为对照数列。原文引理 3.1 将 West 映射的 231 判据归于 Knuth。",
+      "motivation": "确定首个栈同时受这两项相邻约束时，每个正整数长度的排序类大小。",
+      "statement": "令 $\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$ 为右贪心栈排序映射，其栈同时规避相邻约束模式 $1\\underline{23}$ 和 $1\\underline{32}$。定义 $\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})$ 为 $\\mathfrak{S}_n$ 中经此映射后输出规避经典模式 $231$ 的排列所成的集合。等价地，复合映射 $s \\circ \\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$ 将这些输入排为恒等排列，其中 $s$ 为 West 的栈排序映射。\n\nZhao 猜想，对每个正整数 $n$，都有\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})\\bigr| = 2^n-n.\n$$\n表 4 将这个计数对应到 OEIS A000325。",
+      "title": "同时规避 1-23 和 1-32 的栈排序类计数（Zhao 表 4 猜想）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-060239-9481-ZhaoSortingClassForTwoVincularStackPatterns",
+  "review_scope": {
+    "boundary_cases": "Section 3 indexes the sorting-class family over n≥1. For n=1 and n=2, every input qualifies. For n=3, exactly one input fails. For n=0, the empty permutation gives the trivial extension of the equality. The conjecture has no upper length bound.",
+    "correspondence": {
+      "conclusion": "The cardinality of this sorting class is 2^n − n.",
+      "correspondence": "Fin n gives an order-preserving relabeling of the paper’s labels. The adjacent-pair scan implements the two forbidden stack patterns, the recursive output lists preserve pop order, and the three-entry search implements classical 231. The filter cardinality and arithmetic correspond to the conjecture.",
+      "definitions": "The stack simultaneously avoids 123 and 132 with the final two positions adjacent in both patterns. It uses right-greedy pushes with top pops and retries. Membership requires the output to avoid classical 231.",
+      "hypotheses": "For every positive integer n, the inputs are all length-n permutations. The first stack starts empty and the input is read from left to right.",
+      "reviewer": "site-review-i_T7-uia1OZ0Dwcv2EHKWhRRoRo2fdmHHlfllXvstzo",
+      "scope": "The first data row and its inclusion in the following conjecture sentence are the exact source. The scope is the full counting conjecture, with all positive lengths and no additional cutoff.",
+      "source_statement": "William Zhao, arXiv:2410.17057v1, Section 5, Table 4 first data row and the sentence immediately below, printed and PDF p. 21. The visual row lists 2^n − n, A000325, and the ordered display (12̲3̲, 13̲2̲). Zhao writes “We leave the proof of these results tabulated in Table 4 as conjectures.”"
+    },
+    "dependencies": "Source Sections 1, 2.1 and 3, Lemma 3.1 supply the stack and avoidance conventions. Target.lean imports Mathlib and defines the computation directly. Its filter uses Equiv.Perm, List.ofFn and Finset.univ. Textual review establishes correspondence.",
+    "domains": "Natural-number lengths, permutations of Fin n, and top-to-bottom stacks and outputs of natural-number labels. The permutations enforce distinctness.",
+    "nonvacuity": "There is a qualifying increasing input at every positive length and input 132 already fails at length 3. Both the proposition and its negation have direct bearing on the original conjecture.",
+    "preparer": "site-publication-eb6a059fd90791558e613a414ec99bd9c32d49d3",
+    "reviewer": "site-review-i_T7-uia1OZ0Dwcv2EHKWhRRoRo2fdmHHlfllXvstzo",
+    "source_sha256": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4",
+    "target_digest": "859afe0527d98d79cc1730ea7e5470da5d769f33be2a50706a55975b7dfa37b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "Section 5, Table 4, first data row and the conjecture sentence below the table, printed and PDF page 21.",
+    "path": "README.md",
+    "prior_credit": "William Zhao posed the conjecture and reported the computational enumeration. Table 4 identifies OEIS A000325 as the comparison sequence.",
+    "revision": "eb6a059fd90791558e613a414ec99bd9c32d49d3",
+    "sha256": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4"
+  },
+  "source_digest": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4",
+  "sources": {
+    "README.md": {
+      "sha256": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The last two entries of either forbidden pattern form an adjacent pair\nstrictly larger than its first entry. Stack lists are read from top to bottom. -/\ndef zhaoTable4HasAdjacentLargerPair (x : Nat) : List Nat → Bool\n  | [] => false\n  | a :: tail =>\n      match tail with\n      | [] => false\n      | b :: _ =>\n          decide (x < a ∧ x < b) || zhaoTable4HasAdjacentLargerPair x tail\n\n/-- Return the entries popped before pushing `x`, followed by the resulting stack.\nThe current stack avoids both patterns, so a forbidden occurrence after a\ntentative push must use `x` as its first entry. Distinctness of the adjacent\nentries gives one of the two relative orders 123 and 132. -/\ndef zhaoTable4Push (x : Nat) : List Nat → List Nat × List Nat\n  | [] => ([], [x])\n  | a :: tail =>\n      if zhaoTable4HasAdjacentLargerPair x (a :: tail) then\n        let (popped, stack) := zhaoTable4Push x tail\n        (a :: popped, stack)\n      else\n        ([], x :: a :: tail)\n\n/-- Process the input in order and drain the stack once the input is exhausted. -/\ndef zhaoTable4StackSort : List Nat → List Nat → List Nat\n  | [], stack => stack\n  | x :: input, stack =>\n      let (popped, stackAfterPush) := zhaoTable4Push x stack\n      popped ++ zhaoTable4StackSort input stackAfterPush\n\n/-- Search the suffix for the second and third entries of a classical 231\noccurrence whose first entry is `a`. -/\ndef zhaoTable4Has231After (a : Nat) : List Nat → Bool\n  | [] => false\n  | b :: tail =>\n      (decide (a < b) && tail.any (fun c => decide (c < a))) ||\n        zhaoTable4Has231After a tail\n\ndef zhaoTable4Has231 : List Nat → Bool\n  | [] => false\n  | a :: tail => zhaoTable4Has231After a tail || zhaoTable4Has231 tail\n\n/-- Zhao, arXiv:2410.17057v1, Section 5, Table 4, first row (OEIS A000325). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 0 < n →\n    (Finset.univ.filter (fun τ : Equiv.Perm (Fin n) =>\n      zhaoTable4Has231 (zhaoTable4StackSort (List.ofFn fun i => (τ i).val) []) =\n        false)).card = 2 ^ n - n\n",
+    "state": "preparing",
+    "target_digest": "859afe0527d98d79cc1730ea7e5470da5d769f33be2a50706a55975b7dfa37b7"
+  },
+  "target_id": "proposition"
+}
