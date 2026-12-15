@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A stack with fewer than two entries has no adjacent pair. The pair may occur below the first old stack entry.",
+      "clause": "stack-pattern-pair",
+      "conclusion": "The Boolean is true exactly when tentatively pushing x makes the stack contain one of the two forbidden patterns.",
+      "definitions": "With distinct entries, x < a and x < b give relative order 123 when a < b and 132 when b < a. The recursive scan compares each entry to its immediate successor in the top-to-bottom stack. The first pattern entry x can be separated from that pair.",
+      "dependencies": "Section 2.1 gives the underline convention. The definition uses strict comparison on Nat and recursion on a list tail.",
+      "hypotheses": "The current stack avoids both patterns and its entries and x are distinct because the input comes from a permutation. Any new forbidden occurrence must begin with the newly pushed x.",
+      "nonvacuity": "An old stack [3, 2] blocks pushing 1 via 132 and [2, 3] blocks pushing 1 via 123.",
+      "quantifiers": "For each input entry x and each adjacent pair in the entire current stack.",
+      "scope_and_credit": "William Zhao, Section 5, Table 4 first data row on p. 21. The visual source underlines 23 in 123 and 32 in 132.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack immediately accepts x. A blocked retry decreases stack size. Empty input returns the current stack, implementing the final drain.",
+      "clause": "right-greedy-stack",
+      "conclusion": "The recursive procedure agrees with the right-greedy two-pattern map, preserves each input value once and keeps its output position in chronological pop order.",
+      "definitions": "On a blocked push, move the current top to the output and retry the same x on the tail. Push immediately when permitted. Process the remaining input and append its output after the entries popped for x. Drain by returning the remaining stack in top-to-bottom order.",
+      "dependencies": "The stack-pattern-pair clause justifies the push test. Section 1, Figures 1–4, and Section 5 pp. 20–21 give the right-greedy convention and its two-pattern extension.",
+      "hypotheses": "The current stack avoids both patterns. Popping its top preserves avoidance because the suffix has the same adjacency for retained entries. A permitted push maintains avoidance.",
+      "nonvacuity": "For input 231 the first blocked push pops 3 and retries 1, giving the full output 312.",
+      "quantifiers": "At every step of every input, starting from an empty stack for the target.",
+      "scope_and_credit": "The reviewed computation is the first restricted stack. West’s map is accounted for by the output test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lists of length below 3 cannot contain a classical 231. A triple can qualify even when positions are nonadjacent.",
+      "clause": "classical-output-avoidance",
+      "conclusion": "zhaoTable4Has231 is true exactly when the output contains a classical 231. The target retains outputs for which this Boolean is false.",
+      "definitions": "For output entries a, b, c in that order, c < a < b is the relative order 231. The outer recursion ranges over all a, the inner recursion ranges over all subsequent b, and tail.any ranges over all later c.",
+      "dependencies": "Section 2.1 defines pattern containment by order-isomorphic subsequences. Section 3, Lemma 3.1 gives the sorting criterion for West’s map.",
+      "hypotheses": "The output is a list of distinct values under the permutation input and the stack operations.",
+      "nonvacuity": "The output 3412 contains 341, a 231 occurrence. The output 4132 avoids 231.",
+      "quantifiers": "For all triples of output positions i < j < k, with arbitrary gaps.",
+      "scope_and_credit": "Knuth’s criterion, as credited by Zhao in Lemma 3.1, applies to the second stack and defines the sorting class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 and n=2 every permutation qualifies since the output is too short to contain 231.",
+      "clause": "sorting-class-domain",
+      "conclusion": "A permutation lies in the filter exactly when the first map sends it to Av(231), equivalently when West’s map applied next gives the identity.",
+      "definitions": "Equiv.Perm (Fin n) is the symmetric group on zero-based labels. List.ofFn reads the images in increasing input-index order and .val supplies the corresponding natural-number values. Shifting each label up by one gives the usual one-line permutations of 1 through n and preserves every comparison. Finset.univ.filter forms the sorting class.",
+      "dependencies": "The stack-pattern-pair, right-greedy-stack and classical-output-avoidance clauses establish the filter predicate. The source identifies the composition order in Section 3 and the first map in Section 5.",
+      "hypotheses": "The first stack starts empty. All indices and values are drawn from Fin n.",
+      "nonvacuity": "For each n the increasing input is counted. Every successive input is larger than the old stack entries, so each push succeeds and the drained output is decreasing, which avoids 231.",
+      "quantifiers": "For each fixed positive n, range over all permutations of Fin n and test each one for membership.",
+      "scope_and_credit": "The set uses the two simultaneous vincular restrictions in Table 4 row 1 and the classical 231 criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest quantified lengths are 1 and 2, with counts 1 and 2. At n=3, exactly one of six inputs fails and the count is 5. The empty permutation at n=0 would give 1 on both sides under the same definitions.",
+      "clause": "positive-length",
+      "conclusion": "The assertion covers every integer length n≥1 with no upper bound.",
+      "definitions": "The length is n both in the symmetric group and in the count on the right-hand side.",
+      "dependencies": "The source introduces its sorting-class family over n≥1 at the start of Section 3, p. 4, and uses that convention in Section 5. Table 4 row 1 gives a formula in n without an additional length cutoff.",
+      "hypotheses": "Strict positivity is the sole explicit hypothesis of the frozen proposition.",
+      "nonvacuity": "For example, n=1 satisfies the premise and has one input.",
+      "quantifiers": "Universal quantification over n : Nat with 0 < n.",
+      "scope_and_credit": "The n≥3 condition of Conjecture 5.2 on p. 20 concerns a preimage statistic. The finite ranges of Tables 2 and 3 concern separate computations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Independent finite enumeration for n=1 through 8 gives 1, 2, 5, 12, 27, 58, 121, 248. The frozen quantifier covers all positive lengths.",
+      "clause": "enumeration",
+      "conclusion": "The cardinality equality states precisely the conjectural formula in Table 4 row 1 and its comparison with OEIS A000325.",
+      "definitions": "The left-hand side is the cardinality of the filter of all permutations. The right-hand side is 2 to the nth power minus n.",
+      "dependencies": "The sorting-class-domain and positive-length clauses give the set and length. Table 4 first data row supplies the proposed formula.",
+      "hypotheses": "Nat subtraction agrees with integer subtraction here since 2^n ≥ n + 1 by induction.",
+      "nonvacuity": "A correct proof would give the count for every positive length. A counterexample at one positive length would refute the claim.",
+      "quantifiers": "The equality is asserted for every n covered by the preceding universal quantifier.",
+      "scope_and_credit": "Zhao’s Corollary 3.8 on p. 7 gives the same sequence for the single pattern 1-23. For input 2314, the two-pattern output 3412 contains 231 and the single-pattern output 4132 avoids 231, so the sorting classes differ. The shared OEIS sequence and finite computations give no derivation for this full target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3562cea15bf83688a282424d83638e06a6811d67162510ba2172573310530b16",
+  "repository": "lean4human/L4H-20261215-060239-9481-ZhaoSortingClassForTwoVincularStackPatterns",
+  "reviewer_operation": "site-review-i_T7-uia1OZ0Dwcv2EHKWhRRoRo2fdmHHlfllXvstzo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 21 first data row is identified by A000325 and the two visually verified underlines. The exact sentence below the table is “We leave the proof of these results tabulated in Table 4 as conjectures.” Sections 1 and 2.1 and the Section 3 opening and Lemma 3.1 supply the definition of the map and sorting class, including the positive-length family. The statement and Lean cover the complete first-row formula. The same-source Table 1, Theorems 3.3 and 3.7, and Corollary 3.8 treat the single-pattern sorting class or its classical avoidance basis. Input 2314 separates that sorting class from the first-row sorting class. Table 4 row A005183 changes the second underline to 13. Input 3142 gives 2413 for the first row and 4213 for A005183, and only the former contains 231. The same input distinguishes the first row from classical simultaneous 123 and 132 avoidance. At revision 1 the stored Zhao reference has role original-conjecture and the A000325 reference is an untyped sequence comparison. The audited sources contain no proof or disproof for the full first-row target and supply no separate permanent problem ID for equivalent coverage. The duplicate assessment is limited to the supplied material. Every formula in the English and Chinese statement and assumptions rendered with the supplied KaTeX 0.19.1 module. The underlines, subscripts, exponent and classical 231 have the intended output.",
+  "source_digest": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4",
+  "target_id": "proposition"
+}
