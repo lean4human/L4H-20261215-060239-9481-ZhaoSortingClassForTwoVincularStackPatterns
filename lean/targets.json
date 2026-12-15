@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "859afe0527d98d79cc1730ea7e5470da5d769f33be2a50706a55975b7dfa37b7",
-      "source": {
-        "revision": "eb6a059fd90791558e613a414ec99bd9c32d49d3",
-        "path": "README.md",
-        "sha256": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4",
-        "authors": [
-          "William Zhao"
-        ],
-        "locator": "Section 5, Table 4, first data row and the conjecture sentence below the table, printed and PDF page 21.",
-        "prior_credit": "William Zhao posed the conjecture and reported the computational enumeration. Table 4 identifies OEIS A000325 as the comparison sequence."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$ be the right-greedy stack-sorting map whose stack simultaneously avoids the vincular patterns $1\\underline{23}$ and $1\\underline{32}$. Define $\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})$ to be the set of permutations in $\\mathfrak{S}_n$ that this map sends to permutations avoiding the classical pattern $231$. Equivalently, these inputs are sorted to the identity by $s \\circ \\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}}$, where $s$ is West’s stack-sorting map.\n\nZhao conjectures that for every positive integer $n$,\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,1\\underline{32}})\\bigr| = 2^n-n.\n$$\nTable 4 identifies this count with OEIS A000325.",
@@ -35,7 +23,43 @@
           "title": "同时规避 1-23 和 1-32 的栈排序类计数（Zhao 表 4 猜想）",
           "value": "形式化解答将确定栈同时受到这两项相邻约束时，其排序类是否具有猜想给出的闭式计数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Section 3 indexes the sorting-class family over n≥1. For n=1 and n=2, every input qualifies. For n=3, exactly one input fails. For n=0, the empty permutation gives the trivial extension of the equality. The conjecture has no upper length bound.",
+        "correspondence": {
+          "conclusion": "The cardinality of this sorting class is 2^n − n.",
+          "correspondence": "Fin n gives an order-preserving relabeling of the paper’s labels. The adjacent-pair scan implements the two forbidden stack patterns, the recursive output lists preserve pop order, and the three-entry search implements classical 231. The filter cardinality and arithmetic correspond to the conjecture.",
+          "definitions": "The stack simultaneously avoids 123 and 132 with the final two positions adjacent in both patterns. It uses right-greedy pushes with top pops and retries. Membership requires the output to avoid classical 231.",
+          "hypotheses": "For every positive integer n, the inputs are all length-n permutations. The first stack starts empty and the input is read from left to right.",
+          "reviewer": "site-review-i_T7-uia1OZ0Dwcv2EHKWhRRoRo2fdmHHlfllXvstzo",
+          "scope": "The first data row and its inclusion in the following conjecture sentence are the exact source. The scope is the full counting conjecture, with all positive lengths and no additional cutoff.",
+          "source_statement": "William Zhao, arXiv:2410.17057v1, Section 5, Table 4 first data row and the sentence immediately below, printed and PDF p. 21. The visual row lists 2^n − n, A000325, and the ordered display (12̲3̲, 13̲2̲). Zhao writes “We leave the proof of these results tabulated in Table 4 as conjectures.”"
+        },
+        "dependencies": "Source Sections 1, 2.1 and 3, Lemma 3.1 supply the stack and avoidance conventions. Target.lean imports Mathlib and defines the computation directly. Its filter uses Equiv.Perm, List.ofFn and Finset.univ. Textual review establishes correspondence.",
+        "domains": "Natural-number lengths, permutations of Fin n, and top-to-bottom stacks and outputs of natural-number labels. The permutations enforce distinctness.",
+        "evidence": {
+          "audit_sha256": "2488fe19de2f09702c016d1ea3f09ee635b0885b77bcbd1f25cc459cad44921c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3562cea15bf83688a282424d83638e06a6811d67162510ba2172573310530b16"
+        },
+        "nonvacuity": "There is a qualifying increasing input at every positive length and input 132 already fails at length 3. Both the proposition and its negation have direct bearing on the original conjecture.",
+        "preparer": "site-publication-eb6a059fd90791558e613a414ec99bd9c32d49d3",
+        "reviewer": "site-review-i_T7-uia1OZ0Dwcv2EHKWhRRoRo2fdmHHlfllXvstzo",
+        "source_sha256": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4",
+        "target_digest": "859afe0527d98d79cc1730ea7e5470da5d769f33be2a50706a55975b7dfa37b7"
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, first data row and the conjecture sentence below the table, printed and PDF page 21.",
+        "path": "README.md",
+        "prior_credit": "William Zhao posed the conjecture and reported the computational enumeration. Table 4 identifies OEIS A000325 as the comparison sequence.",
+        "revision": "eb6a059fd90791558e613a414ec99bd9c32d49d3",
+        "sha256": "88d8f1ac564f1c19aa39c9c8ff08cd7648f320f58b2fb1348f42b6b14bb820f4"
+      },
+      "state": "ready",
+      "target_digest": "859afe0527d98d79cc1730ea7e5470da5d769f33be2a50706a55975b7dfa37b7"
     }
   }
 }
